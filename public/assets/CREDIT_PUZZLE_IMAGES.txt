@@ -1,0 +1,45 @@
+SYSEDU v5.4 — Kredit Gambar Puzzle
+
+Semua gambar puzzle pada folder public/assets/puzzle/images/ berasal dari foto asli yang dicari dari internet/Wikimedia Commons, bukan gambar buatan AI. File hanya di-crop dan dioptimalkan menjadi format persegi agar sesuai dengan mekanisme puzzle 3x3.
+
+1. CPU.jpg
+   Sumber: Wikimedia Commons — File:Cpu 1.jpg
+   Deskripsi: Central Processing Unit
+   Author: blickpixel from Pixabay
+   Lisensi: Creative Commons Zero (CC0) / Public Domain
+   URL: https://commons.wikimedia.org/wiki/File:Cpu_1.jpg
+
+2. RAM.jpg
+   Sumber: Wikimedia Commons — File:DDR 4 RAM SO-DIMM 16GB by Micron-top back PNr°0841.jpg
+   Deskripsi: Modul RAM DDR4 SO-DIMM 16GB by Micron/Crucial
+   Author: D-Kuru/Wikimedia Commons
+   Lisensi: CC BY-SA 4.0
+   URL: https://commons.wikimedia.org/wiki/File:DDR_4_RAM_SO-DIMM_16GB_by_Micron-top_back_PNr%C2%B00841.jpg
+
+3. Motherboard.jpg
+   Sumber: Wikimedia Commons — File:Computer Motherboard Closeup.jpg
+   Deskripsi: Foto close-up motherboard komputer
+   Author: Lenharth Systems / The People's Internet
+   Lisensi: Creative Commons Zero (CC0) / Public Domain
+   URL: https://commons.wikimedia.org/wiki/File:Computer_Motherboard_Closeup.jpg
+
+4. GPU.jpg
+   Sumber: Wikimedia Commons — File:Sapphire-Radeon-HD-5570-Video-Card.jpg
+   Deskripsi: Sapphire Radeon HD 5570 video card
+   Author: Evan-Amos / Vanamo Media
+   Lisensi: Public Domain
+   URL: https://commons.wikimedia.org/wiki/File:Sapphire-Radeon-HD-5570-Video-Card.jpg
+
+5. Storage.jpg
+   Sumber: Wikimedia Commons — File:Laptop-hard-drive-exposed.jpg
+   Deskripsi: Hard drive 2.5 inch yang dibuka, menampilkan bagian internalnya
+   Author: Evan-Amos / Vanamo Media
+   Lisensi: CC BY-SA 3.0 Unported / Public Domain dual license as described on source page
+   URL: https://commons.wikimedia.org/wiki/File:Laptop-hard-drive-exposed.jpg
+
+6. PSU.jpg
+   Sumber: Wikimedia Commons — File:Computer power supply units 5399.jpg
+   Deskripsi: Computer power supply unit / PSU
+   Author: Henry Kellner / Hamster28
+   Lisensi: CC BY-SA 4.0
+   URL: https://commons.wikimedia.org/wiki/File:Computer_power_supply_units_5399.jpg

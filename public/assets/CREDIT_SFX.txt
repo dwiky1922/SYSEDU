@@ -1,0 +1,11 @@
+SYSEDU v5.4 SFX Credits
+=======================
+
+Local non-AI procedural SFX created for offline use in this project:
+- ui-click.wav
+- opening-start.wav
+- correct-answer.wav
+- wrong-answer.wav
+- win-chime.wav
+
+No AI sound generator was used.

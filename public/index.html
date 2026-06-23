@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SYSEDU v5.5 — Game Edukasi Sistem Operasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     PARTICLES CANVAS (background animasi)
+============================================================ -->
+<canvas id="particles-canvas"></canvas>
+
+<!-- ============================================================
+     GLOBAL AUDIO CONTROLS — musik dan SFX
+============================================================ -->
+<div class="audio-controls" id="audio-controls" aria-label="Pengaturan audio">
+  <button type="button" class="audio-toggle" id="music-toggle" onclick="toggleMusic()" title="Mute / unmute musik">🎵 ON</button>
+  <button type="button" class="audio-toggle" id="sfx-toggle" onclick="toggleSfx()" title="Mute / unmute SFX">🔊 ON</button>
+</div>
+
+<!-- ============================================================
+     BOOT INTRO — animasi geser saat game pertama dibuka
+============================================================ -->
+<div id="boot-intro" class="boot-intro" aria-label="Loading SYSEDU">
+  <div class="boot-gate boot-gate-left"></div>
+  <div class="boot-gate boot-gate-right"></div>
+  <div class="boot-core">
+    <div class="boot-chip">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="boot-title">SYSEDU</div>
+    <div class="boot-sub">SISTEM OPERASI • SMK KELAS X</div>
+    <div class="boot-line"><i></i></div>
+    <div class="boot-status">INITIALIZING GAME BASED LEARNING...</div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 1 — MAIN MENU
+============================================================ -->
+<div class="screen active" id="screen-menu">
+  <div class="scanline"></div>
+
+  <div class="side-panel left">
+    <div class="sp-dots">
+      <span class="sp-dot green"></span>
+      <span class="sp-dot green"></span>
+      <span class="sp-dot yellow"></span>
+      <span class="sp-dot yellow"></span>
+      <span class="sp-dot orange"></span>
+      <span class="sp-dot orange"></span>
+      <span class="sp-dot green"></span>
+    </div>
+    <div class="sp-bars">
+      <div class="sp-bar" style="width:80%"></div>
+      <div class="sp-bar" style="width:65%"></div>
+      <div class="sp-bar" style="width:90%"></div>
+      <div class="sp-bar" style="width:45%"></div>
+      <div class="sp-bar" style="width:70%"></div>
+      <div class="sp-bar" style="width:55%"></div>
+      <div class="sp-bar" style="width:85%"></div>
+    </div>
+  </div>
+
+  <div class="side-panel right">
+    <div class="sp-icons">
+      <div class="sp-icon">⊞</div>
+      <div class="sp-icon">⊟</div>
+      <div class="sp-icon">⊡</div>
+      <div class="sp-icon">◈</div>
+      <div class="sp-icon">⊠</div>
+    </div>
+  </div>
+
+  <div class="menu-core">
+    <div class="logo-wrap">
+      <div class="logo-corner tl"></div>
+      <div class="logo-corner tr"></div>
+      <div class="logo-corner bl"></div>
+      <div class="logo-corner br"></div>
+      <h1 class="logo-text">SYSEDU</h1>
+    </div>
+    <p class="logo-sub">GAME EDUKASI UNTUK PANDUAN PEMBELAJARAN SISTEM OPERASI</p>
+
+    <nav class="menu-nav">
+      <button class="menu-btn" onclick="showScreen('screen-mode')">
+        <span class="btn-arrow">▶</span> MULAI
+      </button>
+      <button class="menu-btn" onclick="showScreen('screen-panduan')">
+        <span class="btn-arrow">▶</span> PANDUAN
+      </button>
+      <button type="button" class="menu-btn" onclick="showScreen('screen-tentang')">
+        <span class="btn-arrow">▶</span> TENTANG
+      </button>
+      <button type="button" class="menu-btn exit-menu-btn" onclick="confirmExitGame()" aria-label="Keluar dari game">
+        <span class="btn-arrow">✕</span> KELUAR
+      </button>
+    </nav>
+  </div>
+
+  <div class="ver-tag">Versi: v5.5</div>
+</div>
+
+<!-- ============================================================
+     SCREEN 2 — PILIH MODE
+============================================================ -->
+<div class="screen" id="screen-mode">
+  <div class="scanline"></div>
+  <div class="side-panel left"><div class="sp-bars">
+    <div class="sp-bar" style="width:80%"></div>
+    <div class="sp-bar" style="width:60%"></div>
+    <div class="sp-bar" style="width:75%"></div>
+    <div class="sp-bar" style="width:50%"></div>
+    <div class="sp-bar" style="width:90%"></div>
+  </div></div>
+  <div class="side-panel right"><div class="sp-icons">
+    <div class="sp-icon">⊞</div><div class="sp-icon">⊟</div>
+    <div class="sp-icon">⊡</div><div class="sp-icon">◈</div>
+  </div></div>
+
+  <div class="page-wrap">
+    <h2 class="page-title">MODE GAME</h2>
+    <div class="title-rule"></div>
+    <p class="page-sub">PILIH MODE</p>
+
+    <div class="mode-grid">
+
+      <div class="mode-card" onclick="selectMode('quiz')">
+        <div class="mc-num">01</div>
+        <div class="mc-icon">📝</div>
+        <h3 class="mc-title">QUIZ MODE</h3>
+        <p class="mc-desc">Jawab pertanyaan seputar sistem operasi dan perangkat keras komputer. Setiap jawaban benar membuka materi pembelajaran.</p>
+        <div class="mc-tag">10 Level · Materi Sistem Operasi</div>
+        <button class="pill-btn">PILIH MODE →</button>
+      </div>
+
+      <div class="mode-card" onclick="selectMode('puzzle')">
+        <div class="mc-num">02</div>
+        <div class="mc-icon">🧩</div>
+        <h3 class="mc-title">PUZZLE MODE</h3>
+        <p class="mc-desc">Susun potongan gambar perangkat keras hingga membentuk gambar utuh. Setelah selesai, baca penjelasan lengkap komponennya.</p>
+        <div class="mc-tag">6 Level · Drag & Drop Visual</div>
+        <button class="pill-btn">PILIH MODE →</button>
+      </div>
+
+    </div>
+
+    <button type="button" class="back-btn" onclick="showScreen('screen-menu')">◄ KEMBALI</button>
+  </div>
+  <div class="ver-tag">Versi: v5.5</div>
+</div>
+
+<!-- ============================================================
+     SCREEN 3 — STORY
+============================================================ -->
+<div class="screen" id="screen-story">
+  <div class="scanline"></div>
+
+  <div class="story-frame">
+    <div class="sf-corner tl"></div>
+    <div class="sf-corner tr"></div>
+    <div class="sf-corner bl"></div>
+    <div class="sf-corner br"></div>
+
+    <div id="story-badge" class="story-badge">PROLOG 01</div>
+    <h2 id="story-title" class="story-title"></h2>
+    <div class="title-rule"></div>
+    <p id="story-text" class="story-text"></p>
+
+    <div class="story-progress">
+      <div id="story-dots" class="story-dots"></div>
+    </div>
+
+    <button class="pill-btn lg" onclick="nextStory()">
+      SELANJUTNYA ▶
+    </button>
+  </div>
+
+  <div class="ver-tag">Versi: v5.5</div>
+</div>
+
+<!-- ============================================================
+     SCREEN 4 — QUIZ
+============================================================ -->
+<div class="screen" id="screen-quiz">
+  <div class="quiz-frame">
+    <div class="qf-top">
+      <div class="qf-level-badge" id="quiz-number">LEVEL 1</div>
+      <div class="qf-score-wrap">
+        <span class="qf-score-label">SKOR</span>
+        <span class="qf-score-val" id="quiz-score">0</span>
+      </div>
+      <button type="button" class="top-btn" onclick="exitQuizToMenu(event)">✕ MENU</button>
+    </div>
+
+    <div class="qf-progress">
+      <div class="qf-prog-fill" id="quiz-prog-fill"></div>
+    </div>
+
+    <h1 class="quiz-title-text">QUIZ SISTEM OPERASI</h1>
+    <div class="title-rule narrow"></div>
+
+    <div class="quiz-visual hidden" id="quiz-visual">
+      <img id="quiz-img" src="" alt="Ilustrasi materi quiz">
+      <div class="quiz-visual-caption" id="quiz-img-caption">Gambar materi</div>
+    </div>
+
+    <div class="quiz-question-box" id="quiz-question"></div>
+
+    <div class="quiz-opts">
+      <button class="quiz-opt" id="option0" onclick="checkAnswer(0)"></button>
+      <button class="quiz-opt" id="option1" onclick="checkAnswer(1)"></button>
+      <button class="quiz-opt" id="option2" onclick="checkAnswer(2)"></button>
+      <button class="quiz-opt" id="option3" onclick="checkAnswer(3)"></button>
+    </div>
+
+    <div id="quiz-feedback" class="quiz-feedback"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 5 — MATERI
+============================================================ -->
+<div class="screen" id="screen-materi">
+  <div class="materi-frame">
+    <div class="mf-top">
+      <div class="mf-badge">✓ JAWABAN BENAR</div>
+      <button type="button" class="top-btn" onclick="exitQuizToMenu(event)">✕ MENU</button>
+    </div>
+
+    <h1 class="materi-title">MATERI PEMBELAJARAN</h1>
+    <div class="title-rule"></div>
+
+    <div class="materi-body" id="materi-content"></div>
+
+    <button class="pill-btn lg" id="materi-next-btn" onclick="nextQuiz()">
+      LEVEL SELANJUTNYA ▶
+    </button>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 6 — PILIH LEVEL PUZZLE
+============================================================ -->
+<div class="screen" id="screen-puzzle-level">
+  <div class="scanline"></div>
+  <div class="side-panel left"><div class="sp-bars">
+    <div class="sp-bar" style="width:70%"></div>
+    <div class="sp-bar" style="width:85%"></div>
+    <div class="sp-bar" style="width:55%"></div>
+    <div class="sp-bar" style="width:90%"></div>
+    <div class="sp-bar" style="width:65%"></div>
+  </div></div>
+  <div class="side-panel right"><div class="sp-icons">
+    <div class="sp-icon">⊞</div><div class="sp-icon">⊟</div>
+    <div class="sp-icon">⊡</div><div class="sp-icon">◈</div>
+  </div></div>
+
+  <div class="page-wrap">
+    <h2 class="page-title">PILIH LEVEL</h2>
+    <div class="title-rule"></div>
+    <p class="page-sub">PUZZLE PERANGKAT KERAS KOMPUTER</p>
+
+    <div class="puzzle-progress-wrap">
+      <span class="pp-label">PROGRESS</span>
+      <div class="pp-track"><div class="pp-fill" id="puzzle-prog-fill"></div></div>
+      <span class="pp-pct" id="puzzle-prog-pct">0%</span>
+    </div>
+
+    <div class="plevel-grid" id="puzzle-level-grid">
+      <!-- diisi JS -->
+    </div>
+
+    <button class="back-btn" onclick="showScreen('screen-mode')">◄ KEMBALI</button>
+  </div>
+  <div class="ver-tag">Versi: v5.5</div>
+</div>
+
+<!-- ============================================================
+     SCREEN 7 — PUZZLE STORY (intro tiap level)
+============================================================ -->
+<div class="screen" id="screen-puzzle-story">
+  <div class="scanline"></div>
+
+  <div class="story-frame">
+    <div class="sf-corner tl"></div>
+    <div class="sf-corner tr"></div>
+    <div class="sf-corner bl"></div>
+    <div class="sf-corner br"></div>
+
+    <div class="story-badge" id="puzzle-story-badge">LEVEL 1</div>
+    <h2 class="story-title" id="puzzle-story-title"></h2>
+    <div class="title-rule"></div>
+    <p class="story-text" id="puzzle-story-text"></p>
+
+    <button class="pill-btn lg" onclick="startPuzzleGame()">
+      MULAI PUZZLE ▶
+    </button>
+  </div>
+
+  <div class="ver-tag">Versi: v5.5</div>
+</div>
+
+<!-- ============================================================
+     SCREEN 8 — PUZZLE GAME
+============================================================ -->
+<div class="screen" id="screen-puzzle">
+  <div class="puzzle-game-frame">
+
+    <!-- TOP BAR -->
+    <div class="pg-top">
+      <div class="pg-level-info">
+        <span class="pg-level-badge" id="puzzle-level-label">LEVEL 1</span>
+        <span class="pg-component-name" id="puzzle-comp-name">CPU</span>
+      </div>
+      <div class="pg-stats">
+        <div class="pg-stat">
+          <span class="pg-stat-lbl">POTONGAN</span>
+          <span class="pg-stat-val" id="puzzle-pieces-left">0/9</span>
+        </div>
+        <div class="pg-stat">
+          <span class="pg-stat-lbl">WAKTU</span>
+          <span class="pg-stat-val" id="puzzle-timer">–</span>
+        </div>
+      </div>
+      <button type="button" class="top-btn" onclick="confirmExitPuzzle()">✕ MENU</button>
+    </div>
+
+    <div class="title-rule narrow"></div>
+
+    <!-- MAIN AREA -->
+    <div class="pg-main">
+
+      <!-- PAPAN PUZZLE -->
+      <div class="pg-board-wrap">
+        <div class="pg-board-label">SUSUN DI SINI</div>
+        <div class="pg-board" id="puzzle-board">
+          <!-- slot diisi JS -->
+        </div>
+        <div class="pg-board-hint" id="pg-hint">
+          Seret potongan dari kanan ke papan ini
+        </div>
+      </div>
+
+      <!-- POTONGAN PUZZLE -->
+      <div class="pg-pieces-wrap">
+        <div class="pg-pieces-label">POTONGAN TERSEDIA</div>
+        <div class="pg-pieces-area" id="puzzle-pieces-area">
+          <!-- pieces diisi JS -->
+        </div>
+        <button class="pill-btn sm" onclick="shufflePieces()">🔀 ACAK ULANG</button>
+      </div>
+
+    </div>
+
+    <div id="puzzle-feedback" class="puzzle-feedback"></div>
+
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 9 — PUZZLE HASIL (materi setelah selesai)
+============================================================ -->
+<div class="screen" id="screen-puzzle-result">
+  <div class="puzzle-result-frame">
+    <div class="prf-badge" id="prf-badge">🎉 PUZZLE SELESAI!</div>
+
+    <div class="prf-image-wrap">
+      <div class="prf-image" id="prf-image"></div>
+      <div class="prf-image-label" id="prf-image-label">CPU</div>
+    </div>
+
+    <div class="title-rule"></div>
+
+    <h2 class="prf-title" id="prf-comp-title">CPU</h2>
+    <div class="prf-stars" id="prf-stars">★ ★ ★</div>
+
+    <div class="prf-materi" id="prf-materi"></div>
+
+    <div class="prf-facts" id="prf-facts"></div>
+
+    <div class="prf-btns">
+      <button class="back-btn" onclick="showScreen('screen-puzzle-level')">◄ PILIH LEVEL</button>
+      <button class="pill-btn" id="prf-next-btn" onclick="nextPuzzleLevel()">LEVEL BERIKUTNYA ▶</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 10 — PANDUAN
+============================================================ -->
+<div class="screen" id="screen-panduan">
+  <div class="scanline"></div>
+  <div class="side-panel left"><div class="sp-bars">
+    <div class="sp-bar" style="width:80%"></div>
+    <div class="sp-bar" style="width:60%"></div>
+    <div class="sp-bar" style="width:75%"></div>
+  </div></div>
+  <div class="side-panel right"><div class="sp-icons">
+    <div class="sp-icon">⊞</div><div class="sp-icon">⊟</div><div class="sp-icon">◈</div>
+  </div></div>
+
+  <div class="page-wrap wide">
+    <h2 class="page-title">PANDUAN</h2>
+    <div class="title-rule"></div>
+    <p class="page-sub">CARA BERMAIN SYSEDU</p>
+
+    <div class="guide-hero">
+      <div class="gh-left">
+        <span class="gh-badge">CARA BERMAIN</span>
+        <h3>Pelajari alur permainan sebelum mulai</h3>
+        <p>SYSEDU memiliki dua mode utama. Quiz Mode digunakan untuk menjawab soal dan membaca materi, sedangkan Puzzle Mode digunakan untuk menyusun gambar komponen komputer. Pilih mode, baca instruksi, lalu selesaikan setiap level secara bertahap.</p>
+      </div>
+      <div class="gh-stats">
+        <div><strong>Quiz</strong><span>Jawab Soal</span></div>
+        <div><strong>Puzzle</strong><span>Susun Gambar</span></div>
+        <div><strong>Materi</strong><span>Baca Ringkasan</span></div>
+      </div>
+    </div>
+
+    <div class="guide-tabs">
+      <button class="gtab active" onclick="switchGuideTab('quiz')">📝 QUIZ MODE</button>
+      <button class="gtab" onclick="switchGuideTab('puzzle')">🧩 PUZZLE MODE</button>
+    </div>
+
+    <div class="guide-content" id="guide-quiz">
+      <div class="guide-steps guide-steps-polished">
+        <div class="gs-item">
+          <div class="gs-num">01</div>
+          <div class="gs-body">
+            <h4>Masuk ke Quiz Mode</h4>
+            <p>Dari menu utama, tekan <strong>MULAI</strong>, lalu pilih <strong>QUIZ MODE</strong>. Setelah layar pembuka selesai, halaman soal akan ditampilkan.</p>
+          </div>
+        </div>
+        <div class="gs-item">
+          <div class="gs-num">02</div>
+          <div class="gs-body">
+            <h4>Baca Soal dan Pilihan</h4>
+            <p>Perhatikan isi pertanyaan dan seluruh pilihan jawaban. Urutan pilihan dapat berubah, jadi pilih jawaban berdasarkan pemahaman, bukan berdasarkan letak tombol.</p>
+          </div>
+        </div>
+        <div class="gs-item">
+          <div class="gs-num">03</div>
+          <div class="gs-body">
+            <h4>Klik Jawaban yang Tepat</h4>
+            <p>Klik satu pilihan jawaban. Jika benar, skor bertambah dan halaman materi terbuka. Jika salah, soal dapat dicoba kembali sampai jawaban benar.</p>
+          </div>
+        </div>
+        <div class="gs-item">
+          <div class="gs-num">04</div>
+          <div class="gs-body">
+            <h4>Baca Materi</h4>
+            <p>Setelah menjawab benar, baca ringkasan materi yang muncul. Tekan tombol lanjut untuk berpindah level. Pada level terakhir, tekan <strong>AKHIRI LEVEL</strong> untuk menyelesaikan quiz.</p>
+          </div>
+        </div>
+      </div>
+      <div class="guide-tip guide-tip-strong">
+        🎯 <strong>Tips Quiz:</strong> gunakan tombol <strong>✕ MENU</strong> untuk berhenti dan kembali ke menu utama.
+      </div>
+    </div>
+
+    <div class="guide-content hidden" id="guide-puzzle">
+      <div class="guide-steps guide-steps-polished">
+        <div class="gs-item">
+          <div class="gs-num">01</div>
+          <div class="gs-body">
+            <h4>Masuk ke Puzzle Mode</h4>
+            <p>Dari menu utama, tekan <strong>MULAI</strong>, lalu pilih <strong>PUZZLE MODE</strong>. Pilih level yang tersedia untuk mulai bermain.</p>
+          </div>
+        </div>
+        <div class="gs-item">
+          <div class="gs-num">02</div>
+          <div class="gs-body">
+            <h4>Pilih Potongan</h4>
+            <p>Klik salah satu potongan pada panel kanan. Potongan yang dipilih akan diberi tanda agar mudah dipindahkan ke papan susun.</p>
+          </div>
+        </div>
+        <div class="gs-item">
+          <div class="gs-num">03</div>
+          <div class="gs-body">
+            <h4>Letakkan di Slot</h4>
+            <p>Klik slot kosong pada papan kiri untuk meletakkan potongan. Jika salah posisi, klik potongan di papan untuk mengembalikannya, lalu susun ulang.</p>
+          </div>
+        </div>
+        <div class="gs-item">
+          <div class="gs-num">04</div>
+          <div class="gs-body">
+            <h4>Selesaikan Puzzle</h4>
+            <p>Susun semua potongan sampai membentuk gambar utuh. Setelah level selesai, baca ringkasan komponen, lalu lanjutkan ke level berikutnya.</p>
+          </div>
+        </div>
+      </div>
+      <div class="guide-tip guide-tip-strong">
+        💡 <strong>Tips Puzzle:</strong> tombol <strong>ACAK ULANG</strong> mengubah urutan potongan, sedangkan tombol <strong>✕ MENU</strong> digunakan untuk kembali ke menu utama.
+      </div>
+    </div>
+
+    <button type="button" class="back-btn" onclick="showScreen('screen-menu')">◄ KEMBALI</button>
+  </div>
+  <div class="ver-tag">Versi: v5.5</div>
+</div>
+
+<!-- ============================================================
+     SCREEN 11 — TENTANG
+============================================================ -->
+<div class="screen" id="screen-tentang">
+  <div class="scanline"></div>
+  <div class="side-panel left"><div class="sp-bars">
+    <div class="sp-bar" style="width:80%"></div>
+    <div class="sp-bar" style="width:60%"></div>
+    <div class="sp-bar" style="width:75%"></div>
+  </div></div>
+  <div class="side-panel right"><div class="sp-icons">
+    <div class="sp-icon">⊞</div><div class="sp-icon">⊟</div><div class="sp-icon">◈</div>
+  </div></div>
+
+  <div class="page-wrap">
+    <h2 class="page-title">TENTANG</h2>
+    <div class="title-rule"></div>
+
+    <div class="about-card">
+      <div class="ac-logo">SYSEDU</div>
+      <div class="ac-ver">VERSI 5.5 — 2026</div>
+
+      <div class="ac-table">
+        <div class="ac-row"><span class="ac-lbl">NAMA GAME</span><span class="ac-val">SYSEDU</span></div>
+        <div class="ac-row"><span class="ac-lbl">PLATFORM</span><span class="ac-val">Web Browser (HTML5)</span></div>
+        <div class="ac-row"><span class="ac-lbl">METODE</span><span class="ac-val">Game Based Learning</span></div>
+        <div class="ac-row"><span class="ac-lbl">MEKANISME</span><span class="ac-val">Quiz 10 Level + Puzzle 6 Level + Materi Interaktif</span></div>
+        <div class="ac-row"><span class="ac-lbl">MATERI DASAR PEMBELAJARAN</span><span class="ac-val">Sistem Operasi</span></div>
+      </div>
+
+      <div class="ac-dev">
+        <div class="ac-dev-lbl">DIKEMBANGKAN OLEH</div>
+        <div class="ac-dev-name">Dwiky Abyantara Murdianto</div>
+        <div class="ac-dev-info">NIM: A710230033 &nbsp;|&nbsp; PTI A — UMS</div>
+      </div>
+    </div>
+
+    <button type="button" class="back-btn" onclick="showScreen('screen-menu')">◄ KEMBALI</button>
+  </div>
+  <div class="ver-tag">Versi: v5.5</div>
+</div>
+
+<!-- ============================================================
+     MODAL KONFIRMASI
+============================================================ -->
+<div class="modal-overlay hidden" id="modal-overlay">
+  <div class="modal-box">
+    <p class="modal-text" id="modal-text">Yakin keluar dari puzzle?</p>
+    <div class="modal-btns">
+      <button type="button" class="back-btn" id="modal-cancel-btn" onclick="closeModal()">BATAL</button>
+      <button type="button" class="pill-btn" id="modal-confirm-btn" onclick="confirmModal()">YA, KELUAR</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCRIPTS -->
+<script src="js/sfx.js"></script>
+<script src="js/story.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/puzzle.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>
