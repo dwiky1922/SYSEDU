@@ -1,0 +1,12 @@
+{
+  "name": "sysedu-v5-5",
+  "version": "5.5.0",
+  "description": "Game edukasi sistem operasi untuk SMK kelas X dengan mode quiz, puzzle, dan materi interaktif",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

@@ -1,0 +1,16 @@
+SYSEDU v5.4 Audio Credits
+=========================
+
+Audio files included in this ZIP are stored locally so the game can run offline in a browser.
+They are non-AI procedural waveform assets created with Python oscillators/synthesis for this project:
+
+- assets/music/bgm-loop.wav          : cyber-game background music loop
+- assets/music/victory-music.wav     : congratulation / completion music
+- assets/sfx/ui-click.wav            : UI click SFX
+- assets/sfx/opening-start.wav       : opening boot SFX
+- assets/sfx/correct-answer.wav      : quiz correct answer SFX
+- assets/sfx/wrong-answer.wav        : quiz wrong answer SFX
+- assets/sfx/win-chime.wav           : victory chime SFX
+
+Note:
+No AI image/audio generator was used for these audio files. YouTube audio is not embedded or redistributed inside this ZIP to avoid packaging copyrighted/uncertain third-party audio directly.
